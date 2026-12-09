@@ -19,6 +19,10 @@ Optional:
         - audit_log (optional, block):
             - format (required)
             - schema (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -45,6 +49,11 @@ EOT
         schema = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
